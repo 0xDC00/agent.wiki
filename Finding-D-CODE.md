@@ -166,9 +166,10 @@ or (better)
 
 Which:
 - `encoding`: `shift_jis`, `utf-8`, `utf-16le`, `utf-32le`,...
+    - TODO: allow custom preprocess (array decrypt), postprocess (string filter).
 - `terminatedPattern`: string terminate pattern (it could be 1, 2, 4, 8 bytes), e.g: `00` or `00 00` or `0D 0A`...
-	- `align`: default is the terminatedPattern's bytes count.
-        - `delay`: default is 750ms, debounce waiting period.
+    - `align`: default is the terminatedPattern's bytes count.
+    - `delay`: default is 750 (ms), debounce waiting period.
 - `signature`: the array of bytes to determine which position to hook.
     - `expressions`: by default, the script will auto-calculate the addresses it need to read from the `mov` instruction,\
     if the place to set hook is not `mov`, you can set it manually. e.g: `[rdx+8]+4`
