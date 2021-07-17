@@ -72,7 +72,7 @@ The good `addresses` for creating `signature` is the ones only run/called when t
 
 ### Signature
 ![Example Signature](https://user-images.githubusercontent.com/29352751/125701918-53861420-ccca-4e18-bdc1-3a68060bc8b4.gif)
-Make sure your signature matches only one result.\
+The length can be any, just make sure your signature matches only one result.\
 You can improve your signature with the wildcards.
 <table role="table">
 <thead>
@@ -143,18 +143,19 @@ or (better)
 <thead>
 <tr>
 <th>Decode</th>
-<th colspan="2">Read</th>
+<th colspan="3">Read</th>
 <th colspan="3">Hook</th>
 </tr>
 </thead>
 <tr>
 <td>encoding</td>
-<td colspan="2" align="center">?align|terminatedPattern</td>
+<td colspan="3" align="center">?align|?delay|terminatedPattern</td>
 <td colspan="3" align="center">?offset|?expressions|signature</td>
 </tr>
 <tr>
 <td>encoding</td>
 <td>?align</td>
+<td>?delay</td>
 <td>terminatedPattern</td>
 <td>?offset</td>
 <td>?expressions</td>
@@ -167,6 +168,7 @@ Which:
 - `encoding`: `shift_jis`, `utf-8`, `utf-16le`, `utf-32le`,...
 - `terminatedPattern`: string terminate pattern (it could be 1, 2, 4, 8 bytes), e.g: `00` or `00 00` or `0D 0A`...
 	- `align`: default is the terminatedPattern's bytes count.
+        - `delay`: default is 750ms, debounce waiting period.
 - `signature`: the array of bytes to determine which position to hook.
     - `expressions`: by default, the script will auto-calculate the addresses it need to read from the `mov` instruction,\
     if the place to set hook is not `mov`, you can set it manually. e.g: `[rdx+8]+4`
