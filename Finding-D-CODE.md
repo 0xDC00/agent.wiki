@@ -27,7 +27,8 @@ But `signatures` still work with the older version of the emulator.
 # The steps to find the signatures to generate D-Code (dynamic code)
 Requirement:
 - `Cheat Engine`: scan and monitor memory.
-(https://www.cheatengine.org/download/CheatEngine7.2_MissingSetup.rar)
+([CheatEngine7.2_MissingSetup.rar](https://www.cheatengine.org/download/CheatEngine7.2_MissingSetup.rar))\
+If you don't like CE, use [x64dbg](https://github.com/x64dbg/x64dbg) + [xFindOut](https://github.com/morsisko/xFindOut)
 - `ASM skill`: not necessary.
 
 ## I. Find address of an text string in memory
