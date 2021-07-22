@@ -31,6 +31,8 @@ Requirement:
 If you don't like CE, use [x64dbg](https://github.com/x64dbg/x64dbg) + [xFindOut](https://github.com/morsisko/xFindOut)
 - `ASM skill`: not necessary.
 
+Video: [Finding D-CODE part1](https://youtu.be/KlgpU8CnHZc?list=PLTZXVVG9AT6TATy_7ey3jUkE0g35t3xtk); [part2](#signature)
+
 ## I. Find address of an text string in memory
 > Use the `AOB (array of byte)` function of `Cheat Engine`.
 
@@ -144,23 +146,24 @@ or (better)
 <thead>
 <tr>
 <th>Decode</th>
-<th colspan="3">Read</th>
+<th colspan="4">Read</th>
 <th colspan="3">Hook</th>
 </tr>
 </thead>
 <tr>
 <td>encoding</td>
-<td colspan="3" align="center">?align|?delay|terminatedPattern</td>
+<td colspan="4" align="center">?align|?delay|?isLeading|terminatedPattern</td>
 <td colspan="3" align="center">?offset|?expressions|signature</td>
 </tr>
 <tr>
-<td>encoding</td>
+<td><b>encoding</b></td>
 <td>?align</td>
 <td>?delay</td>
-<td>terminatedPattern</td>
+<td>?isLeading</td>
+<td><b>terminatedPattern</b></td>
 <td>?offset</td>
 <td>?expressions</td>
-<td>signature</td>
+<td><b>signature</b></td>
 </tr>
 </tbody>
 </table>
@@ -171,6 +174,7 @@ Which:
 - `terminatedPattern`: string terminate pattern (it could be 1, 2, 4, 8 bytes), e.g: `00` or `00 00` or `0D 0A`...
     - `align`: default is the terminatedPattern's bytes count.
     - `delay`: default is 750 (ms), debounce waiting period.
+    - `isLeading`: default is 0 (trailing), 1 = leading, debounce mode.
 - `signature`: the array of bytes to determine which position to hook.
     - `expressions`: by default, the script will auto-calculate the addresses it need to read from the `mov` instruction,\
     if the place to set hook is not `mov`, you can set it manually. e.g: `[rdx+8]+4`
