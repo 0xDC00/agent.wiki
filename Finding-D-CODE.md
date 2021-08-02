@@ -152,14 +152,14 @@ or (better)
 </thead>
 <tr>
 <td>encoding</td>
-<td colspan="4" align="center">?align|?delay|?isLeading|terminatedPattern</td>
+<td colspan="4" align="center">?align|?delay|?debounceMode|terminatedPattern</td>
 <td colspan="3" align="center">?offset|?expressions|signature</td>
 </tr>
 <tr>
 <td><b>encoding</b></td>
 <td>?align</td>
 <td>?delay</td>
-<td>?isLeading</td>
+<td>?debounceMode</td>
 <td><b>terminatedPattern</b></td>
 <td>?offset</td>
 <td>?expressions</td>
@@ -171,10 +171,10 @@ or (better)
 Which:
 - `encoding`: `shift_jis`, `utf-8`, `utf-16le`, `utf-32le`,...
     - TODO: allow custom preprocess (array decrypt), postprocess (string filter).
-- `terminatedPattern`: string terminate pattern (it could be 1, 2, 4, 8 bytes), e.g: `00` or `00 00` or `0D 0A`...
+- `terminatedPattern`: string terminate pattern (it could be 1, 2, 4, 8 bytes), e.g: `00` or `00 00` or `0D 0A`...; or fixed-size buffers, e.g: *256 (256 bytes), * (default 4096 bytes).
     - `align`: default is the terminatedPattern's bytes count.
     - `delay`: default is 750 (ms), debounce waiting period.
-    - `isLeading`: default is 0 (trailing), 1 = leading, debounce mode.
+    - `debounceMode`: default is 0 (trailing0, first address), 1 = leading, 2 (trailing2, last address), 3 (leading, trailing2).
 - `signature`: the array of bytes to determine which position to hook.
     - `expressions`: by default, the script will auto-calculate the addresses it need to read from the `mov` instruction,\
     if the place to set hook is not `mov`, you can set it manually. e.g: `[rdx+8]+4`
@@ -188,8 +188,8 @@ Which:
         - Main exe: `$EB??????????DC`
         - Specific dll: `target.dll$EB??????????DC`
     - `Module$:RVA`, e.g:
-        - Main exe: `$:1000`
-        - Specific dll: `target.dll$:1000`
+        - Main exe: `:$1000`
+        - Specific dll: `target.dll:$1000`
     - Virtual address, only when target doesn't has ASLR, e.g.:
         - `0x401000`
 </details>
@@ -209,6 +209,20 @@ For example:
 
 - `$utf-8,000?,45??????????45??????44????????45????4D??????31??44????????41????????????F59F0F????41????????????48??????????41????????????9E75??48??????????B8404E1308`
     - Final D-Code.
+- Script setting:
+```js
+globalThis._FIXED_DCODE_ = '$...';
+
+//globalThis.decode = function(buffer) {
+//    return _decode(buffer);
+//}
+
+//globalThis.filters = function(s) {
+//    return _filters(s);
+//}
+
+require('_ExecutionWatch.js');
+```
 
 Good luck!
 
