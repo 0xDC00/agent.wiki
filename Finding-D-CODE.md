@@ -137,7 +137,7 @@ or (better)
 >`45??????????45??????44????????45????4D??????31??44????????41????????????F59F0F????41????????????48??????????41????????????9E75??48??????????B8404E1308`
 
 ### D-Code structure
->`$encoding,?align|terminatedPattern,?offset|?expressions|signature`\
+>`$encoding,?align|?debounceOption|terminatedPattern,?offset|?expressions|signature`\
 *$: d-code magic char*\
 *?: optional*
 
@@ -146,20 +146,19 @@ or (better)
 <thead>
 <tr>
 <th>Decode</th>
-<th colspan="4">Read</th>
+<th colspan="3">Read</th>
 <th colspan="3">Hook</th>
 </tr>
 </thead>
 <tr>
 <td>encoding</td>
-<td colspan="4" align="center">?align|?delay|?debounceMode|terminatedPattern</td>
+<td colspan="3" align="center">?align|?debounceOption|terminatedPattern</td>
 <td colspan="3" align="center">?offset|?expressions|signature</td>
 </tr>
 <tr>
 <td><b>encoding</b></td>
 <td>?align</td>
-<td>?delay</td>
-<td>?debounceMode</td>
+<td>?debounceOption</td>
 <td><b>terminatedPattern</b></td>
 <td>?offset</td>
 <td>?expressions</td>
@@ -173,8 +172,7 @@ Which:
     - TODO: allow custom preprocess (array decrypt), postprocess (string filter).
 - `terminatedPattern`: string terminate pattern (it could be 1, 2, 4, 8 bytes), e.g: `00` or `00 00` or `0D 0A`...; or fixed-size buffers, e.g: *256 (256 bytes), * (default 4096 bytes).
     - `align`: default is the terminatedPattern's bytes count.
-    - `delay`: default is 750 (ms), debounce waiting period.
-    - `debounceMode`: default is 0 (trailing0, first address), 1 = leading, 2 (trailing2, last address), 3 (leading, trailing2).
+    - `debounceOption`: typeTIMEOUT, type: l (leading), t (trailing sync), lt (leading-traling); T (trailing callback). [Example](https://github.com/0xDC00/agent/commit/3f558ac60b4849b854482e7771af7f6212fdbef4).
 - `signature`: the array of bytes to determine which position to hook.
     - `expressions`: by default, the script will auto-calculate the addresses it need to read from the `mov` instruction,\
     if the place to set hook is not `mov`, you can set it manually. e.g: `[rdx+8]+4`
