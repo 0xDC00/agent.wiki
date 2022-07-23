@@ -1,4 +1,6 @@
 <details>
+<summary>Deprecated, cross-platform compatibility issue. Now, Agent use custom script instead</summary>
+<details>
   <summary>Intro</summary>
 
 # How emulators work?
@@ -225,3 +227,4 @@ require('_ExecutionWatch.js');
 Good luck!
 
 Find or share DCODE: [https://docs.google.com/spreadsheets/d/14k5TBc2cAed8Fcx2fb5schlPh6Ah24dmW3dJpxvNAbc/](https://docs.google.com/spreadsheets/d/14k5TBc2cAed8Fcx2fb5schlPh6Ah24dmW3dJpxvNAbc/)
+</details>
